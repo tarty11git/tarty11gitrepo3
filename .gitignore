@@ -1,0 +1,9 @@
+target/
+node_modules/
+frontend/dist/
+frontend/node_modules/
+*.log
+ingest_folder/processed/
+uploaded_documents/
+.idea/
+*.class

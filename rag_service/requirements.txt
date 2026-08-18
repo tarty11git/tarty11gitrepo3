@@ -1,0 +1,7 @@
+Flask==3.0.2
+Flask-Cors==4.0.0
+gunicorn==21.2.0
+faiss-cpu==1.8.0
+numpy==1.26.4
+requests==2.31.0
+python-dotenv==1.0.1

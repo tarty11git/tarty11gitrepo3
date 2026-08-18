@@ -1,0 +1,99 @@
+spring:
+  application:
+    name: Software Development Document Environment
+  profiles:
+    active: oracle
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 100MB
+      max-request-size: 100MB
+
+# Application Configuration Settings
+app:
+  name: Software Development Document Environment
+  code: SDM
+  ingest:
+    folder: ./ingest_folder
+    poll-interval-ms: 5000
+  auth:
+    ldap-enabled: false
+    ldap-url: ldap://localhost:389/dc=example,dc=com
+    ldap-base-dn: dc=example,dc=com
+    sms-enabled: false
+    email-enabled: false
+  workflow:
+    approver-notifications-enabled: false
+
+server:
+  port: 8080
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+---
+# Oracle Profile (Default)
+spring:
+  config:
+    activate:
+      on-profile: oracle
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: ${SPRING_DATASOURCE_URL:jdbc:oracle:thin:@localhost:1521/XE}
+    username: ${SPRING_DATASOURCE_USERNAME:sdm_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:sdm_pass}
+  jpa:
+    database-platform: org.hibernate.dialect.OracleDialect
+
+---
+# PostgreSQL Profile
+spring:
+  config:
+    activate:
+      on-profile: postgresql
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/sdm_db}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:postgres}
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+
+---
+# SQL Server Profile
+spring:
+  config:
+    activate:
+      on-profile: sqlserver
+  datasource:
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+    url: ${SPRING_DATASOURCE_URL:jdbc:sqlserver://localhost:1433;databaseName=sdm_db;encrypt=false}
+    username: ${SPRING_DATASOURCE_USERNAME:sa}
+    password: ${SPRING_DATASOURCE_PASSWORD:YourPassword123!}
+  jpa:
+    database-platform: org.hibernate.dialect.SQLServerDialect
+
+---
+# H2 Dev / Test Profile
+spring:
+  config:
+    activate:
+      on-profile: test
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:sdm_db;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
